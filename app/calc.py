@@ -1,3 +1,4 @@
+import math
 import app
 
 
@@ -15,7 +16,7 @@ class Calculator:
         return x - y
 
     def multiply(self, x, y):
-        if not app.util.validate_permissions(f"{x} * {y}", "user1"):
+        if not app.util.validate_permissions(f"{x} * {y}", "vagrant"):
             raise InvalidPermissions('User has no permissions')
 
         self.check_types(x, y)
@@ -32,12 +33,33 @@ class Calculator:
         self.check_types(x, y)
         return x ** y
 
+    def sqrt(self, x):
+        self.check_single_type(x)
+        if x < 0:
+            raise ValueError("Cannot calculate the square root of a negative number")
+        return math.sqrt(x)
+
+    def log10(self, x):
+        self.check_single_type(x)
+        if x <= 0:
+            raise ValueError("Logarithm is only defined for positive numbers")
+        return math.log10(x)
+
     def check_types(self, x, y):
         if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
             raise TypeError("Parameters must be numbers")
 
+    def check_single_type(self, x):
+        if not isinstance(x, (int, float)):
+            raise TypeError("Parameter must be a number")
+
 
 if __name__ == "__main__":  # pragma: no cover
     calc = Calculator()
-    result = calc.add(2, 2)
-    print(result)
+    print("Add:", calc.add(2, 2))
+    print("substract:", calc.substract(2, 1))
+    print("multiply:", calc.multiply(4, 3))
+    print("divide:", calc.divide(8, 2))
+    print("Power:", calc.power(2, 3))
+    print("Sqrt:", calc.sqrt(9))
+    print("Log10:", calc.log10(100))

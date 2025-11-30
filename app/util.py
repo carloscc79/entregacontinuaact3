@@ -23,4 +23,4 @@ def InvalidConvertToNumber(operand):
 
 def validate_permissions(operation, user):
     print(f"checking permissions of {user} for operation {operation}")
-    return user == "user1"
+    return user == "vagrant"
